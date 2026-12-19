@@ -575,9 +575,9 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                       value={weightVal}
                       onChange={(e) => setWeightVal(e.target.value)}
                       placeholder="e.g. 12"
-                      className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-[#1E1E1E] focus:outline-none focus:ring-2 focus:ring-[#0095D9]"
+                      className="flex-1 min-w-0 w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-[#1E1E1E] focus:outline-none focus:ring-2 focus:ring-[#0095D9]"
                     />
-                    <div className="inline-flex rounded-xl border border-slate-300 bg-slate-50 p-1">
+                    <div className="inline-flex shrink-0 rounded-xl border border-slate-300 bg-slate-50 p-1">
                       {(['kg', 'lbs'] as const).map((u) => (
                         <button
                           key={u}
