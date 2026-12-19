@@ -685,7 +685,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                 type="button"
                 disabled={!selectedServiceId}
                 onClick={() => setStep(2)}
-                className="cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-7 py-3.5 rounded-full min-h-[48px] transition-colors"
+                className="cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-5 sm:px-7 py-3.5 rounded-full min-h-[48px] text-center justify-center flex-1 sm:flex-none min-w-0 transition-colors"
               >
                 <span>Continue to Add-ons</span>
                 <ArrowRight className="w-4 h-4" />
@@ -771,11 +771,11 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center justify-between gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
+                className="cursor-pointer inline-flex shrink-0 items-center gap-2 px-4 sm:px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -783,7 +783,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="cursor-pointer inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-7 py-3.5 rounded-full min-h-[48px]"
+                className="cursor-pointer inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-5 sm:px-7 py-3.5 rounded-full min-h-[48px] text-center justify-center flex-1 sm:flex-none min-w-0"
               >
                 <span>Continue to Owner Details</span>
                 <ArrowRight className="w-4 h-4" />
@@ -907,11 +907,11 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center justify-between gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
+                className="cursor-pointer inline-flex shrink-0 items-center gap-2 px-4 sm:px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -920,7 +920,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                 type="button"
                 disabled={!petName.trim() || !ownerName.trim() || ownerMobile.trim().length < 7 || !ownerEmail.includes('@')}
                 onClick={() => setStep(4)}
-                className="cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-7 py-3.5 rounded-full min-h-[48px]"
+                className="cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-5 sm:px-7 py-3.5 rounded-full min-h-[48px] text-center justify-center flex-1 sm:flex-none min-w-0"
               >
                 <span>Continue to Waiver</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1002,11 +1002,11 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               </label>
             </div>
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center justify-between gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
+                className="cursor-pointer inline-flex shrink-0 items-center gap-2 px-4 sm:px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -1015,7 +1015,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                 type="button"
                 disabled={!termsAccepted}
                 onClick={() => setStep(5)}
-                className="cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-7 py-3.5 rounded-full min-h-[48px]"
+                className="cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-5 sm:px-7 py-3.5 rounded-full min-h-[48px] text-center justify-center flex-1 sm:flex-none min-w-0"
               >
                 <span>Choose Date &amp; Time</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1167,11 +1167,11 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               )}
             </div>
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center justify-between gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setStep(4)}
-                className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
+                className="cursor-pointer inline-flex shrink-0 items-center gap-2 px-4 sm:px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -1180,7 +1180,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                 type="button"
                 disabled={!selectedTimeSlot}
                 onClick={() => setStep(6)}
-                className="cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-7 py-3.5 rounded-full min-h-[48px]"
+                className="cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed inline-flex items-center gap-2 bg-[#0095D9] hover:bg-[#007eb8] text-white font-display font-bold text-sm px-5 sm:px-7 py-3.5 rounded-full min-h-[48px] text-center justify-center flex-1 sm:flex-none min-w-0"
               >
                 <span>Review &amp; Confirm</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1304,11 +1304,11 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               </span>
             </label>
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center justify-between gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setStep(5)}
-                className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
+                className="cursor-pointer inline-flex shrink-0 items-center gap-2 px-4 sm:px-5 py-3 rounded-full border border-slate-200 text-sm font-semibold text-slate-700 min-h-[44px]"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
