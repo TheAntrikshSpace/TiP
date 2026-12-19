@@ -1,0 +1,6 @@
+{
+  "name": "Tidy Paws Pet Salon & Spa",
+  "description": "Motion-driven pet grooming and boarding spa experience with real-time multi-capacity booking, WhatsApp confirmations, Google Calendar sync, and dual Reception/Owner dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

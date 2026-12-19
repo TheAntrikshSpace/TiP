@@ -1,0 +1,247 @@
+Fix the website header and make the entire application 100% user-friendly and responsive across both mobile phones and desktop PCs:
+
+1. HEADER & LOGO FIX:
+- Replace the old dark-boxed logo in the top-left header with the newly attached transparent "Tidy Paws Pet Salon & Spa" logo image.
+- Style the logo cleanly with `h-9 sm:h-11 w-auto object-contain` (no background box, border, or pill wrapper around the logo) on a light, clean translucent glass navbar (`bg-white/85 backdrop-blur-md border-b border-slate-200/60`) so the dark charcoal text, sky-blue "i" (#0095D9), and magenta "w" (#EC2E8A) look sharp and natural.
+
+2. MOBILE & DESKTOP RESPONSIVENESS (PC + PHONE FRIENDLY):
+- Desktop (PC) Header: Display the Tidy Paws logo on the left, clean navigation links in the center/right ("Check Availability", "Services", "Happy Pets"), and a sleek "Profile / Login" button on the right—all aligned on a single horizontal row (`max-w-7xl mx-auto px-6 h-20 flex items-center justify-between`).
+- Mobile Header: Keep the top bar compact (`h-16 px-4`) with the Tidy Paws logo on the left, a compact "Book Now" pill button (`#0095D9`), and a clean hamburger menu drawer (`≡`) for "Services", "Happy Pets", and "Profile / Login" so items never wrap, overlap, or crowd the screen.
+- Touch & Layout Optimization: Ensure all buttons, pet selector pills (Dog, Cat, Other Pets), breed dropdowns, calendar dates, and time slots have generous touch targets (`min-h-[44px]`), readable font sizes (`text-base` on inputs so mobile Safari doesn't zoom in), single-column stacking on mobile (`grid-cols-1`), and balanced multi-column layouts on desktop (`md:grid-cols-2 lg:grid-cols-3`).
+
+Scroll-Driven "Wet-to-Fluffy" Puppy Blow-Dry Hero: As the visitor scrolls down the landing page, a cute freshly bathed puppy with floating #BCEOF2 soap bubbles gets gently blow-dried-puffing up into an ultra-fluffy, happy puppy staring at the customer right beside your "Check Availability" button.
+
+Interactive "Bubble Scrub" Hover & Drag: Moving a cursor or finger over the hero pet spawns translucent blue ( #0095D9) and pink ( #EC2E8A) glassmorphic soap bubbles with spring physics.
+
+Glassmorphic Pet Switcher ( Dog / Cat /
+
+Other Pets ): A sliding pill toggle that smoothly shifts the page's ambient pastel background glow between Powder Aqua ( #BCE0F2) for Dogs and
+
+Blush Lavender ( #E6C4D8 ) for Cats.
+
+Interactive Before & After Grooming Slider: A tactile drag-handle card letting pet owners swipe left and right to reveal a pet's transformation from scruffy to spa-fresh.Update the Tidy Paws Pet Salon & Spa website theme and landing page animations:
+- Color Palette: Use Clean Spa White (#FAFBFD) as the main background, Charcoal Ink (#1E1E1E) for primary headings and text, Bubble Sky Blue (#0095D9) for primary buttons and active states, Salon Magenta (#EC2E8A) for badges and accents, and soft ambient glassmorphic gradients using Powder Aqua (#BCE0F2) and Blush Lavender (#E6C4D8).
+- Hero Animation: Build a scroll-driven interactive hero where a cute damp puppy with floating #BCE0F2 soap bubbles gets blow-dried as the user scrolls, transforming into an ultra-fluffy happy puppy looking at the visitor, paired with interactive cursor-following soap bubbles and a centered "Check Availability" button in #0095D9.
+- Do NOT use Supabase or ask for any external database URLs or API keys. Instead, use Hostinger's built-in database / backend storage (or generate a complete self-contained database architecture with MySQL / local API routes) so everything works out-of-the-box without external third-party database configuration.
+
+Build a minimalist, creative, motion-driven web application for "Tidy Paws" (Pet Grooming & Boarding Spa) using React, TypeScript, Tailwind CSS, Framer Motion, and Lucide icons.
+
+1. MINIMALIST MOTION LANDING PAGE & SCROLL-DRIVEN PUPPY BLOW-DRY HERO:
+- Top Navigation Bar: Sleek floating glassmorphic navbar with the "Tidy Paws" logo on the left, and clean links on the right: "Check Availability", "Services", and "Profile" (which opens the login modal if logged out, or the Customer / Reception / Owner dashboard if logged in).
+- Scroll-Driven Interactive Hero:
+  - Feature a centered, ultra-cute puppy visual in a minimalist pastel studio setting.
+  - At the top of the scroll (0%), the puppy appears freshly bathed and damp with soft soap bubbles floating around.
+  - As the user scrolls down, a sleek animated blow dryer glides in and blows warm air particles; the puppy's fur dynamically puffs up into an ultra-fluffy, dry, happy coat, ending with the cute fluffy puppy staring directly at the customer with a gentle head-tilt and blinking animation.
+  - Centered Hero CTA: Prominent "Check Availability" button right in the center of the hero (as well as in the top navbar) that smoothly navigates to the interactive Booking Experience.
+- Below the Hero:
+  - Clean "Before Groom Day" 3-card minimalist grid: (1) Vaccine Records (Rabies/vaccination upload or bring on visit), (2) Tell Us About Them (matting, sore spots, or nervous streak notes), (3) Photo When Ready (instant WhatsApp update when your pet is fresh and fluffy).
+  - "Happy Pets with Tidy Paws" vertical 9:16 Instagram Reels showcase grid.
+
+2. UNIFIED SMART AUTHENTICATION FLOW (OWNER, RECEPTION & CUSTOMERS):
+- Build a single unified login modal accessible from "Profile" or seamlessly triggered inside the booking flow if the user isn't signed in yet:
+  - Role-Based Credential Routing:
+    1. Owner ID & Password: Authenticates with role="owner" and routes directly to the full Owner Admin Panel.
+    2. Reception ID & Password: Authenticates with role="reception" and routes directly to the Reception Panel.
+    3. Customer Flow: Enter Email address (or click "Continue with Google"). If the email already has an account, prompt for Password (with a "Forgot password? Send me a code instead" 6-digit verification code option). If the email is new, send a 6-digit one-time verification code ("We'll set you up—no password needed") and let them complete a one-time registration (First Name, Last Name, Mobile Number) right inside the flow.
+  - Protect the Owner and Reception routes so customers or logged-out visitors cannot access them via URL.
+
+3. MULTI-STEP BOOKING FLOW ("CHECK AVAILABILITY" PAGE):
+- Step 1: Service Category & Pet Details
+  - Toggle pill switcher between **Grooming** and **Boarding**.
+  - Below that, select Pet Type: **Dog**, **Cat**, or **Other Pets**.
+  - For **Dog** or **Cat**: Show a searchable **Breed** dropdown with comprehensive breed lists (Golden Retriever, Labrador, Siberian Husky, Poodle/Doodle, Shih Tzu, Pug, German Shepherd, Indie/Mixed, Persian, Maine Coon, Siamese, Bengal, Ragdoll, Domestic Shorthair, etc.), plus **Weight (kg/lbs)** and **Age** inputs.
+  - For **Other Pets**: Replace the breed dropdown with a clear text input labeled **"Pet Name & Species / Scientific Name"** (placeholder: e.g., Rabbit, Guinea Pig, Iguana, Parrot) and hide health checkups.
+  - Dynamic Package Cards: Automatically reveal matching packages below once pet details are filled (e.g., Quick Bath & Blow Dry, Spa Bath, Basic Hygiene Groom, Full Grooming Haircut + Bath, Luxe Ozone Spa, or Overnight Boarding), showing duration, inclusions, and ₹ pricing.
+- Step 2: Optional Add-Ons & Groomer Preference
+  - Checkboxes for spa add-ons (Paw Balm, De-matting, Hypoallergenic Shampoo, Ear/Teeth Care, Coat Mask) and groomer preference ("No preference - First available" or specific groomers).
+- Step 3: Owner & Pet Details (Auto-Fill vs. Inline Sign-Up)
+  - If logged in: Auto-fill Name, Mobile Number, Email, and saved Pet(s) (with an option to select an existing pet or "+ Add another pet") so they verify and click Continue.
+  - If NOT logged in: Embed the smart Email/OTP/Google registration & pet profile form right here so they create their account while booking without losing progress.
+- Step 4: Terms & Conditions Agreement
+  - Scrollable "Services & Cancellation Agreement" box with a required checkbox: "I agree to the Tidy Paws Services & Cancellation Policy" before proceeding.
+- Step 5: Mini Calendar & Multi-Capacity Time Slots
+  - Interactive mini monthly calendar on top, and available time slots underneath.
+  - Each time slot displays remaining concurrent capacity (e.g., "2 slots left" in green). When all concurrent slots for a time are booked, that slot automatically turns unavailable/full for other customers.
+- Step 6: Payment & Confirmation Page
+  - Summary of selected service, pet, date, time, and deposit/total amount, with a "Confirm & Pay" button (supporting UPI / Card / Pay at Salon options).
+
+4. WHATSAPP AUTOMATION & GOOGLE CALENDAR INTEGRATION:
+- On the Booking Confirmation screen:
+  - Display a **WhatsApp Confirmation Card** showing the automated WhatsApp message sent to the customer's mobile number (thank-you note, pet name, booked service, date, time, and salon address/map link) plus a one-tap "Send / Open in WhatsApp" button using the `https://wa.me/` link format.
+  - Provide a one-click **"Add to Google Calendar"** button that generates a pre-filled Google Calendar event URL (`https://calendar.google.com/calendar/render?action=TEMPLATE...`) with the exact date, start/end time, service details, and salon location.
+
+5. CUSTOMER PROFILE DASHBOARD:
+- Accessible via "Profile" once logged in.
+- Displays Customer Details (Name, Mobile Number, Email) with edit capability, **My Pets** (supports multiple pets per owner with Name, Species, Breed, Age, Weight, and "+ Add New Pet"), and **My Bookings** (upcoming/past appointments with WhatsApp receipt and Google Calendar links).
+
+6. DUAL ADMIN PANELS (OWNER PANEL & RECEPTION PANEL):
+- **Reception Panel** (accessible by Reception and Owner):
+  - View daily schedule and all bookings.
+  - Manage Slot Availability & Concurrent Capacity: Set how many simultaneous slots are available at any given time (e.g., 2, 3, or 4 grooming stations open at 10:00 AM), block/unblock specific hours, and mark appointments Completed or Cancelled (cancelling automatically frees the slot).
+- **Owner Admin Panel** (Owner ID & Password only):
+  - Includes everything in the Reception Panel, PLUS full CRUD controls to **Add, Edit, or Remove Services, Packages, Add-ons, and ₹ Prices**, manage Instagram Reel showcase URLs, and configure salon opening/closing hours.
+Update the unified Login page so all users (Customers, Reception, and Owner) sign in from the exact same login form:
+- Configure role-based credential routing on login:
+  1. If the Owner ID and Owner Password are entered, authenticate with role="owner" and redirect to the full Owner Admin Panel (which includes all Reception controls plus adding/editing/removing services, packages, and prices).
+  2. If the Reception ID and Reception Password are entered, authenticate with role="reception" and redirect to the Reception Panel (limited to managing daily slot availability, setting concurrent slot limits per time, and updating booking statuses—hide pricing and service deletion controls).
+  3. For all other emails/passwords, Google sign-in, or OTP codes, authenticate with role="customer" and route to the Customer Profile or active booking flow.
+- Protect the `/admin` and `/reception` routes so unauthenticated users or customers cannot access them directly via URL.
+-
+Update TidyPawsExperience.tsx so that the animated dog and cat transformation stage along with the 4-step interactive progress bar ("01 Scruffy & Playful", "02 Bath & Bubbles", "03 Blow-Dry Magic", "04 Fresh & Fabulous") is always the undisputed visual centerpiece across every device size (mobile, tablet, and desktop):
+
+1. DEAD-CENTER VIEWPORT LOCK (ACROSS ALL DEVICES):
+- Inside the sticky scroll container (`height: 320vh` to `380vh` so the user gets 2–3 smooth swipes across the 4 stages), use a full-viewport centered flex layout (`min-h-[100dvh] flex flex-col items-center justify-center px-4 py-6`) so the pet stage and step bar sit right in the vertical and horizontal center of the screen on every device.
+- Keep the top header ("THE TIDY PAWS EXPERIENCE" and headline) compact above the stage, and keep the "Check Availability →" CTA neatly tucked below the 4-step bar so nothing pushes the pets off-center or forces vertical scrolling within a single frame on mobile screens.
+
+2. FLUID RESPONSIVE SCALING FOR THE PET STAGE & 4-STEP BAR:
+- Make the puppy & kitten illustration stage scale proportionally using responsive `clamp()` sizing (e.g., `width: min(92vw, 680px)` and `max-height: 46dvh` on mobile, `52dvh` on desktop) with `object-fit: contain` and generous top padding (`pt-6`) so the puppy's and kitten's heads and ears are never clipped on any screen aspect ratio.
+- Anchor the 4-step interactive pill bar ("01 Scruffy & Playful", "02 Bath & Bubbles", "03 Blow-Dry Magic", "04 Fresh & Fabulous") directly beneath the pets as a unified focal unit:
+  - On Desktop & Tablet: Display all 4 pills in a sleek, centered horizontal glassmorphic dock (`max-w-3xl mx-auto`) with an active Bubble Sky Blue (`#0095D9`) and Salon Magenta (`#EC2E8A`) progress indicator bar directly underneath.
+  - On Mobile (`< 640px`): Format the 4-step bar as a clean, compact 2×2 grid or horizontally centered pill strip where every step label stays readable without overflowing off-screen, and tapping any pill smoothly jumps to that stage while scrolling scrubs through all four.
+
+3. VISUAL SPOTLIGHT & DEPTH:
+- Place a soft radial studio spotlight glow (`#BCE0F2` / `#E6C4D8` at subtle opacity) directly behind the puppy and kitten so the eye is immediately drawn to the pets and the 4-stage bar first on any device.
+
+ Upgrade the Tidy Paws Booking Confirmation & Backend Automation to support automated WhatsApp notifications sent from our salon's WhatsApp number (+91 7738480014) to the customer's mobile number, plus a one-click "Save to Google Calendar" option:
+
+1. AUTOMATED WHATSAPP CONFIRMATION (BACKEND + OWNER SETTINGS):
+- Set our salon's official WhatsApp sender and reception number to `917738480014` (`+91 7738480014`) and store the WhatsApp Business Cloud API credentials (`WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ACCESS_TOKEN`, and template name) in secure server environment variables and editable inside the Owner Admin Panel under "WhatsApp Automation Settings".
+- Whenever a customer completes a booking:
+  - Automatically trigger a backend API route (`/api/notifications/whatsapp`) that formats the customer's entered phone number (auto-prepending `91` if a 10-digit Indian number is entered) and sends an automated WhatsApp message from `+91 7738480014` directly to the customer's number.
+  - Personalize the message with the customer's name, their pet's name (e.g., "Thank you for booking with Tidy Paws! 🐾 We can't wait for [Pet Name] to get pampered!"), the booked service/package, date, time slot, and our Mira Road East salon location link.
+  - Also send an instant booking alert summary to our salon's reception WhatsApp number (`+91 7738480014`) with the customer's details, pet info, and slot time.
+  - Include a graceful fallback: if the WhatsApp Cloud API keys are not yet configured in the Owner Panel, display the formatted confirmation receipt on screen with a one-tap "Send / Save on WhatsApp" button linking to `https://wa.me/917738480014` with the pre-filled booking details.
+
+2. ONE-CLICK "SAVE TO GOOGLE CALENDAR" BUTTON:
+- On the Booking Confirmation screen (and inside the Customer Profile under "My Bookings"), add a prominent **"Save to Google Calendar"** button styled in Bubble Sky Blue (`#0095D9`).
+- Clicking it opens a pre-filled Google Calendar event (`https://calendar.google.com/calendar/render?action=TEMPLATE`) containing:
+  - **Event Title:** `Tidy Paws Spa: [Pet Name] ([Service Name])`
+  - **Date & Time:** Exact booked start and end time converted to `Asia/Kolkata` (IST).
+  - **Location:** `Tidy Paws Luxury Pet Grooming Salon, Mira Road East, Mira-Bhayandar, Maharashtra`
+  - **Description:** Booking ID, pet name, selected package & add-ons, and salon WhatsApp contact (`+91 7738480014`).
+
+Upgrade the Tidy Paws Pet Salon & Spa platform (Owner Admin Panel, Reception Panel, WhatsApp Automation via +91 7738480014, Security, and Legal Terms & Conditions) with the following features:
+
+1. OWNER ADMIN PANEL (FULL CONTROL & WHATSAPP BROADCASTS):
+- Give the Owner full access to everything: bookings, live slot capacity, pricing, payment modes (Paytm / Pay at Salon), staff accounts, analytics, and all reception actions.
+- Add a **"WhatsApp Broadcast & Custom Message"** tab inside the Owner Admin Panel:
+  - Let the Owner type a custom message (e.g., festival discounts, grooming reminders, or custom updates) and support dynamic personalization tags like `{{CustomerName}}` and `{{PetName}}` so every customer receives a personal message naming their own pet.
+  - Add audience selection: **"Send to All Logged-In Customers"** or **"Select Specific Customers"** via checkboxes (showing Customer Name, Pet Name, Breed, and WhatsApp Number) before hitting **Send via WhatsApp (+91 7738480014)**.
+  - Add a **Marketing Opt-In filter** so promotional/discount broadcasts only go to customers who checked WhatsApp updates opt-in (matching Meta policy for Marketing templates).
+
+2. RECEPTION PANEL (USER-FRIENDLY LIVE DESK & "PET READY" PHOTO ALERT):
+- Keep the Reception Panel clean, fast, and mobile-friendly for front-desk staff on a phone or tablet:
+  - **Live Notifications & Today's Queue:** Real-time alerts showing who has an upcoming appointment, who just checked in, their pet's name, breed, service chosen, and payment status ("Paid via Paytm" or "Pay at Salon").
+  - **One-Tap Service Status:** Buttons to update appointments: `Confirmed` → `Checked In` → `In Grooming` → `Done / Ready for Pickup`.
+  - **"Pet Ready!" Camera Upload & WhatsApp Send:** When grooming is finished, Reception (and Owner) can tap **"Upload / Take Pet Photo"** right from their phone camera, auto-fill a cute ready-for-pickup message such as:
+    *"Yay! {{PetName}} is fresh, fluffy, and waiting for you at Tidy Paws! 🐾✨ Please come pick them up at Mira Road East whenever you're ready."*
+    and tap **"Send Photo on WhatsApp"**—sending the uploaded photo + message directly to the customer's WhatsApp from `+91 7738480014` via the Cloud API Media endpoint (with an instant `wa.me` fallback if API keys aren't active).
+
+3. AUTOMATED POST-BOOKING MESSAGE (+91 7738480014):
+- Immediately after a customer completes a booking/order, automatically trigger the Utility WhatsApp confirmation template containing Order ID, Customer Name, Pet Name, Chosen Service, Date/Time, Amount/Payment Status, Mira Road East venue address + Google Maps pin, and the "Save to Google Calendar" link.
+
+4. SECURITY, SESSIONS & COOKIE CONSENT:
+- Enforce secure authentication (`HttpOnly`, `Secure`, `SameSite=Lax` cookies, hashed passwords, protected API routes verifying Owner vs Reception vs Customer roles so customers can never access admin/reception endpoints).
+- Add a clean **Cookie Consent Banner** on first visit ("Accept All" / "Essential Only") that persists user choice cleanly and explains essential login/booking cookies.
+- Store WhatsApp API tokens, Paytm keys, and database secrets strictly in server environment variables (never exposed in frontend code).
+
+5. TERMS & CONDITIONS + LIABILITY WAIVER WITH AUDIT PROOF:
+- On signup AND before confirming every booking (Step 6), require an **unchecked-by-default mandatory checkbox**:
+  *"I have read and agree to the Tidy Paws Terms & Conditions, Pet Grooming Consent & Liability Waiver."*
+- Include comprehensive, pet-salon-standard clauses covering:
+  - **Pre-existing Health & Behavior Disclosure:** Customer confirms their pet is vaccinated, healthy, and discloses any allergies, skin conditions, anxiety, or aggressive tendencies.
+  - **Grooming & Matted Coat Disclaimer:** Acknowledging that de-matting severely tangled fur or grooming anxious/wriggling pets carries minor risks (nicks, razor burn, skin redness, stress) despite professional care, and authorizing Tidy Paws to stop grooming if a pet becomes dangerously stressed.
+  - **Limitation of Liability & Self-Injury Clause:** Stating that while Tidy Paws exercises utmost care, the salon is generally not liable for minor accidental nicks/scratches, pre-existing conditions, stress-related reactions, or injuries caused by a pet's own sudden movement or behavior.
+  - **Emergency Veterinary Care Authorization:** Permitting Tidy Paws to seek urgent veterinary care at the nearest clinic at the owner's expense if an unexpected medical emergency occurs and the owner cannot be reached immediately.
+  - **Photo & Social Media Consent (Optional toggle):** Asking separately whether Tidy Paws may share before/after photos.
+  - **Late Pickup / Boarding Policy:** Clear grace period and holding fee disclosure.
+- **Digital Proof Log (Audit Trail):** Whenever a customer checks the Terms & Conditions box and submits a booking, save a permanent read-only consent record in the database containing: `Customer ID`, `Booking ID`, `Accepted Timestamp (IST)`, `Terms Version (e.g., v1.0)`, `IP Address / Device Info`, and `Checkbox State = true`—viewable inside the Owner Admin Panel as timestamped proof if any dispute arises.
+
+ TIDY PAWS PET SALON & SPA 🐾
+Booking Confirmed | Order #{{1}}
+
+Hi {{2}},
+
+Thank you for choosing Tidy Paws! We can’t wait to pamper {{3}} and give them a fresh, fluffy spa day. ✨
+
+• Service: {{4}}
+• Date & Slot: {{5}}
+• Amount: ₹{{6}}
+
+📍 Salon Location:
+Tidy Paws Pet Salon & Spa, Mira Road East, Mira-Bhayandar, Maharashtra
+
+Please arrive 5–10 mins early. Reply RESCHEDULE to change your slot or SUPPORT to chat with our team (+91 7738480014). 🐶🐱
+
+ Build the Tidy Paws Pet Salon & Spa platform as a fully working "plug-and-play" system ("train without the engine") where zero external APIs are required to launch today, while keeping clean slots ready for Online Payments and WhatsApp Automation whenever I decide to plug in keys later:
+
+1. PAYMENT GATEWAY — PLUG-AND-PLAY STANDBY (PAY AT SHOP ACTIVE):
+- Make **"Pay at Salon / Shop (Cash or UPI)"** the default, active, and fully working payment option so customers can complete bookings immediately with zero APIs.
+- Build a modular **Payment Settings** tab inside the Owner Admin Panel with ready-to-fill slots for **Paytm**, **PhonePe**, and **Razorpay** (API Key / Key ID, Secret / Salt Key, Merchant ID, and a **Live / Standby Toggle** defaulting to **Standby**).
+- Keep the **"Pay Online (UPI / Card)"** option visible (or toggleable) in checkout—if a customer selects it while no payment API is configured or active in Standby Mode, intercept it gracefully instead of crashing: display a friendly modal notice (e.g., *"Online payment is currently unavailable (maintenance). Please select 'Pay at Salon' to confirm your slot right now!"*) with a one-tap button that switches their selection back to **Pay at Salon** so no booking is lost.
+
+2. WHATSAPP AUTOMATION — PLUG-AND-PLAY STANDBY:
+- Keep both WhatsApp provider slots pre-built inside **Owner Admin Panel → WhatsApp Settings** defaulting to **Standby Mode**:
+  - **Option 1: WhatsApp Partner / Coexistence** (API Endpoint URL, API Key, Template Name, Sender `+91 7738480014`)
+  - **Option 2: Direct Meta Cloud API** (Phone Number ID, Business Account ID, Permanent Access Token, Graph API Version, Template Names)
+- While in Standby Mode, do not fail or throw errors on booking—show the D2C Order Confirmation Card with the **"Save to Google Calendar"** button and a one-tap fallback **"Send / Save Receipt on WhatsApp"** link (`https://wa.me/917738480014`).
+- The moment I paste my API keys into the Owner Panel and flip the switch from **Standby** to **Live**, the existing routes (`/api/notifications/whatsapp`, `/api/notifications/pet-ready`, and Broadcasts) will immediately start firing without any code rewrite.
+
+3. FULL CORE FEATURES (100% WORKING WITHOUT ANY APIs):
+- Keep the centered, smooth 4-stage Framer pet scroll transformation (`Scruffy` → `Bath & Bubbles` → `Blow-Dry Magic` → `Fresh & Fabulous`) with no background cart illustrations.
+- Full **Grooming Package & Add-On Manager** (Add, Edit, Delete, Price, Duration, Pet Type) in the Owner Admin Panel.
+- **Today's & Monthly Customer Logs** table with quick filters (`Today`, `This Week`, `This Month`, `Custom Date Range`) and one-click **Export to Excel (.xlsx / .csv)** for desktop tracking.
+- **Reception Panel** live queue & status flow (`Confirmed` → `Checked In` → `In Grooming` → `Ready for Pickup`) + photo upload preview.
+- **Security & Liability Waiver Audit Log** (secure session cookies, Cookie Consent banner, mandatory unchecked Terms & Conditions waiver saving `Customer ID`, `Booking ID`, `Timestamp (IST)`, and `IP Address`).
+
+Upgrade the bubble particle effects and motion styling in TidyPawsExperience.tsx so the experience feels like a high-end 3D motion website rather than a flat poster:
+
+1. UPGRADE 2D BUBBLES TO GLOSSY 3D SOAP BUBBLES:
+- Replace all flat 2D circle bubbles with realistic, translucent 3D soap bubbles built with layered CSS/SVG depth:
+  - Multi-stop radial gradients (transparent core, soft pearlescent rim, subtle iridescent sheen in Bubble Sky Blue `#BCE0F2`, Salon Magenta `#E6C4D8`, and pure white).
+  - Crisp curved specular light reflection on the top-left of each bubble and a faint soft rim highlight on the bottom-right so every bubble reads as a spherical 3D object with volume.
+  - Soft outer drop/ambient glow so they pop cleanly off the studio backdrop.
+
+2. SCROLL-DRIVEN UPWARD 3D MOTION (PARALLAX & RANDOM DRIFT):
+- Bind bubble vertical movement directly to scroll progress (`useScroll` + `useTransform` with smooth spring physics): as the user scrolls through the 4 stages (`Scruffy` → `Bath & Bubbles` → `Blow-Dry Magic` → `Fresh & Fabulous`), bubbles gently rise upward at staggered speeds.
+- Add varied **depth layers** (large softly blurred foreground bubbles moving faster, crisp medium mid-ground bubbles framing the pets, and tiny background bubbles drifting slower) with subtle organic horizontal sine-wave sway (`x` drift) and slight scale/opacity pulsing so movement feels natural and random—never stiff or linear.
+- Keep the bubbles clustered strongest during Stage 02 ("Bath & Bubbles") and tapering into lighter shimmering sparkles during Stage 03 ("Blow-Dry Magic") and Stage 04 ("Fresh & Fabulous").
+
+3. LOCKED CENTER-OF-ATTENTION COMPOSITION:
+- Keep the dog & cat transformation stage and the 4-step interactive pill bar dead-center (`min-h-[100dvh] flex flex-col items-center justify-center`) on mobile, tablet, and desktop.
+- Ensure bubbles float strictly around/behind the edges of the hero stage (`pointer-events-none`) so they never block the pets' faces, the 4-step bar, or the "Check Availability" button.
+Add a sleek "Follow Our Transformations on Instagram" showcase section to the Tidy Paws website so visitors see our exact Instagram posts/posters and can watch Reels directly inside the website without leaving the page:
+
+1. INSTAGRAM POST / REEL GALLERY (NO REDIRECT ON CLICK):
+- Display a clean, responsive 3-column (desktop) / 2-column (mobile) vertical 9:16 & 4:5 grid matching our actual Instagram posters/thumbnails (zero cropped text or heads; use `object-cover object-center`).
+- Show a subtle play icon badge on Reel/video cards and keep the caption preview clean on hover (desktop) or below the card.
+- Add a **"Manage Instagram Feed"** tab inside the Owner Admin Panel so I can easily add, reorder, or delete posts/Reels without touching code:
+  - Support two modes right away (zero API required to start):
+    - **Direct Post/Reel Upload or MP4 Link:** Upload the exact poster image (`thumbnail`) + video file (`.mp4`) directly in the Owner Panel so Reels play natively with zero Instagram login walls, zero lag, and instant audio toggle.
+    - **Instagram Embed Link (Optional):** Paste an Instagram Reel/Post URL (`https://www.instagram.com/reel/.../`) to render via Instagram's official in-page embed player.
+  - Also include a **Standby / Ready slot** for the **Instagram Graph API** (`IG_ACCESS_TOKEN`, `IG_USER_ID`) in Owner Settings so I can optionally switch to auto-syncing my live feed later.
+
+2. IN-WEBSITE VIDEO LIGHTBOX PLAYER:
+- Clicking any Reel or video poster must NOT redirect the user to Instagram. Instead, open a smooth, full-height **in-website Video Modal / Lightbox**:
+  - Auto-plays the video smoothly right inside the site (starts unmuted on click or with a clear Mute/Unmute button, Play/Pause, progress bar, and Next/Previous arrows to swipe through Reels).
+  - Keeps the post's caption, pet name/service tag, and a clean **"Book This Grooming Style →"** button underneath the video so viewers can book directly while watching.
+  - Optional subtle link at the bottom corner: *"View on Instagram"* (only if a user specifically wants to open the profile), while keeping all playback inside Tidy Paws.
+
+Add Google Sign-In, Email OTP verification, and Profile Password Management to the Tidy Paws Customer Authentication system (using secure server-side sessions and plug-and-play Standby/Live settings in the Owner Admin Panel):
+
+1. GOOGLE SIGN-IN ("CONTINUE WITH GOOGLE"):
+- Add a clean **"Continue with Google"** button on the Login and Sign-Up screens.
+- Build the OAuth 2.0 callback handler (`/api/auth/google`) and keep ready-to-fill fields inside **Owner Admin Panel → Auth & Email Settings** (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and a Live/Standby toggle).
+- When a customer signs in with Google, automatically create or link their Tidy Paws profile using their verified Google email and name, saving a secure `HttpOnly`, `Secure`, `SameSite=Lax` session cookie.
+
+2. EMAIL OTP LOGIN & VERIFICATION (6-DIGIT CODE):
+- Add an **"Email + OTP"** login/verification option:
+  - When a customer enters their email address and taps **"Send OTP"**, generate a secure, time-limited 6-digit OTP (expires in 10 minutes, max 5 attempts) and send it via your configured email provider (Gmail SMTP / Google Workspace App Password, Resend, or Brevo—configurable in **Owner Admin Panel → Auth & Email Settings**).
+  - Also trigger Email OTP for **Forgot Password / Reset Password** and verifying a new email address.
+  - While email API/SMTP credentials are in **Standby Mode**, log a clear dev notice in the Owner Panel / server console without crashing the signup flow.
+
+3. PASSWORD CHANGE & ACCOUNT SETTINGS (INSIDE CUSTOMER PROFILE):
+- Inside the **Customer Profile → Security & Password** tab, allow logged-in customers to:
+  - **Change Password:** Enter Current Password → New Password → Confirm New Password (validating strength and hashing securely with `bcrypt` or `argon2`).
+  - **Set Password (for Google-only accounts):** If a customer originally signed up via Google Sign-In and has no password yet, let them verify via Email OTP and create a password so they can log in with either Google or Email + Password.
+  - **Manage Login Methods:** Show clearly whether their Google account and Email are connected/verified, plus a **"Log Out of All Devices"** button.
