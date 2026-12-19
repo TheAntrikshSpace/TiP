@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -39,6 +39,21 @@ export const LandingSections: React.FC<LandingSectionsProps> = ({
   const [isMuted, setIsMuted] = useState(false);
   const [isPaused, setIsPaused] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const isLightboxOpen = activeReelIndex !== null;
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const reelCount = reels.length;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveReelIndex(null);
+      else if (e.key === 'ArrowRight')
+        setActiveReelIndex((i) => (i === null ? i : (i + 1) % reelCount));
+      else if (e.key === 'ArrowLeft')
+        setActiveReelIndex((i) => (i === null ? i : (i - 1 + reelCount) % reelCount));
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isLightboxOpen]);
 
   const updateSliderFromClientX = (clientX: number) => {
     const rect = sliderContainerRef.current?.getBoundingClientRect();
@@ -197,11 +212,11 @@ export const LandingSections: React.FC<LandingSectionsProps> = ({
               </h2>
             </div>
 
-            <div className="inline-flex items-center p-1 bg-slate-100 rounded-full self-start md:self-auto">
+            <div className="flex w-full sm:inline-flex sm:w-auto items-center p-1 bg-slate-100 rounded-full self-start md:self-auto">
               <button
                 type="button"
                 onClick={() => setServiceTab('grooming')}
-                className={`cursor-pointer px-5 py-2.5 rounded-full text-sm font-semibold transition-all min-h-[44px] whitespace-nowrap ${
+                className={`cursor-pointer flex-1 sm:flex-none px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm font-semibold leading-tight transition-all min-h-[44px] sm:whitespace-nowrap ${
                   serviceTab === 'grooming'
                     ? 'bg-white text-[#0095D9] shadow-xs'
                     : 'text-slate-600 hover:text-[#1E1E1E]'
@@ -212,7 +227,7 @@ export const LandingSections: React.FC<LandingSectionsProps> = ({
               <button
                 type="button"
                 onClick={() => setServiceTab('boarding')}
-                className={`cursor-pointer px-5 py-2.5 rounded-full text-sm font-semibold transition-all min-h-[44px] whitespace-nowrap ${
+                className={`cursor-pointer flex-1 sm:flex-none px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm font-semibold leading-tight transition-all min-h-[44px] sm:whitespace-nowrap ${
                   serviceTab === 'boarding'
                     ? 'bg-white text-[#EC2E8A] shadow-xs'
                     : 'text-slate-600 hover:text-[#1E1E1E]'
@@ -517,6 +532,9 @@ export const LandingSections: React.FC<LandingSectionsProps> = ({
           onClick={() => setActiveReelIndex(null)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeReel.title}
             className="relative w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92dvh]"
             onClick={(e) => e.stopPropagation()}
           >
