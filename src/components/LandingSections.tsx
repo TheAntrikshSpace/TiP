@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -39,6 +39,21 @@ export const LandingSections: React.FC<LandingSectionsProps> = ({
   const [isMuted, setIsMuted] = useState(false);
   const [isPaused, setIsPaused] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const isLightboxOpen = activeReelIndex !== null;
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const reelCount = reels.length;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveReelIndex(null);
+      else if (e.key === 'ArrowRight')
+        setActiveReelIndex((i) => (i === null ? i : (i + 1) % reelCount));
+      else if (e.key === 'ArrowLeft')
+        setActiveReelIndex((i) => (i === null ? i : (i - 1 + reelCount) % reelCount));
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isLightboxOpen]);
 
   const updateSliderFromClientX = (clientX: number) => {
     const rect = sliderContainerRef.current?.getBoundingClientRect();
@@ -517,6 +532,9 @@ export const LandingSections: React.FC<LandingSectionsProps> = ({
           onClick={() => setActiveReelIndex(null)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeReel.title}
             className="relative w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92dvh]"
             onClick={(e) => e.stopPropagation()}
           >
